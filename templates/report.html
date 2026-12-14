@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}} · 港股回购报告</title>
+  <link rel="stylesheet" href="report.css">
+</head>
+<body class="{{kind}}">
+  <main>
+    <nav aria-label="报告导航">
+      <a href="index.html">← 报告首页</a>
+      <a id="other"></a>
+    </nav>
+    <header>
+      <h1>{{title}}</h1>
+      <p id="stamp"></p>
+    </header>
+    <div id="periods" role="group" aria-label="快速选择时间范围">
+      <button data-period="ytd">今年以来</button>
+      <button data-period="yesterday">昨天</button>
+      <button data-period="1w">最近 1 周</button>
+      <button data-period="30d">最近 30 天</button>
+      <button data-period="6m">最近 6 个月</button>
+      <button data-period="3y">最近 3 年</button>
+      <button data-period="5y">最近 5 年</button>
+    </div>
+    <form id="filters">
+      <label><span id="basis"></span><input aria-label="开始日期" type="date" id="from" required></label>
+      <label>至<input aria-label="结束日期" type="date" id="to" required></label>
+      <button type="submit">应用日期</button>
+      <input aria-label="搜索股票代码或公司名称" placeholder="股票代码或公司名称" id="query" type="search">
+    </form>
+    <p id="note"></p>
+    <div class="bar">
+      <strong id="summary" role="status">正在读取报告…</strong>
+      <div id="pager">
+        <button id="prev" disabled>上一页</button>
+        <span id="position"></span>
+        <button id="next" disabled>下一页</button>
+      </div>
+    </div>
+    <div class="sheet" tabindex="0" aria-label="报告表格，可横向滚动">
+      <table>
+        <thead><tr id="head"></tr></thead>
+        <tbody id="body"></tbody>
+      </table>
+    </div>
+    <noscript>请启用 JavaScript 以查看报告和筛选日期。</noscript>
+    <footer>数据来自理杏仁 API。点击表格中的原文链接可核对公告。</footer>
+  </main>
+  <script type="application/json" id="config">{{config}}</script>
+  <script type="application/json" id="records">{{records}}</script>
+  <script src="report.js"></script>
+</body>
+</html>

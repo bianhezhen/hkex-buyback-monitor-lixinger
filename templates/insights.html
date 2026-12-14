@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>回购洞察 · 港股回购报告</title>
+<style>
+:root{--ink:#152e36;--teal:#116758;--muted:#546c75;--line:#d3dfdb;font:15px/1.55 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;background:#f6f8f7;color:var(--ink)}
+*{box-sizing:border-box}
+body,p,h1,h2{margin:0}
+main{width:min(94%,1360px);margin:28px auto 64px}
+nav,header,.tools,.controls,.tags{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+nav{padding:13px 0 20px;border-top:4px solid var(--teal);font-weight:600}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+h1{font-size:clamp(30px,4vw,42px);letter-spacing:.05em}
+h2{font-size:20px}
+small,.note,footer,summary{font-size:14px;color:var(--muted)}
+.overview{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#32605c;margin:20px 0}
+.metric{background:#123e3d;color:white;padding:20px 24px}
+.metric b{font-size:clamp(23px,2.6vw,36px);font-weight:600;margin-right:5px}
+.metric strong{font-size:17px}
+.metric p{color:#c3ded7;font-size:13px;margin-top:6px}
+#lead{font-size:17px;max-width:1100px;line-height:1.8;margin:0 0 20px}
+#signals{border-block:1px solid var(--line);background:white}
+#signals a{display:grid;grid-template-columns:130px 90px 1fr 22px;align-items:center;gap:10px;padding:12px 17px;color:var(--ink)}
+#signals a+a{border-top:1px solid #e6edeb}
+#signals span{color:var(--teal);font-weight:600}
+#signals a:hover{background:#ecf5f0;text-decoration:none}
+#signals a:after{content:"↓";color:var(--teal)}
+#companies{margin:30px 0 12px;scroll-margin:16px}
+.tags{justify-content:flex-start;gap:6px}
+button,input{font:inherit;border-radius:5px;border:1px solid #bdceca;color:var(--ink);background:white;padding:7px 12px;min-height:38px}
+button{cursor:pointer}
+button:hover{border-color:var(--teal)}
+button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+input{width:min(255px,100%)}
+:focus-visible{outline:2px solid #14675b;outline-offset:2px}
+.controls{margin:13px 0;align-items:baseline}
+#rule{max-width:1100px}
+.frame{background:white;max-height:73vh;overflow:auto;border:1px solid var(--line)}
+table{font-size:14px;white-space:nowrap;border-spacing:0;width:100%;text-align:right}
+th,td{padding:11px 12px;border-bottom:1px solid #e6edeb;vertical-align:middle}
+th{position:sticky;top:0;background:#e5efeb;color:#214b43;z-index:2;font-size:13px}
+td{background:white}
+tbody tr:hover td{background:#f3f9f6}
+:is(th,td):first-child{text-align:left;position:sticky;left:0;z-index:1;border-right:1px solid #e6edeb}
+th:first-child{z-index:3}
+td:first-child{font-weight:600;max-width:210px;overflow:hidden;text-overflow:ellipsis}
+:is(th,td):nth-child(2){text-align:left}
+td small{font-size:12px;display:block;font-weight:400}
+td:nth-child(3){font-weight:600;color:var(--teal)}
+.ticks{height:18px;display:flex;align-items:stretch;gap:2px;margin-top:5px}
+.ticks i{width:4px;background:#e1ebe8}
+.ticks i.on{background:#1b7563}
+.ticks i:nth-last-child(7){margin-left:3px}
+details{padding:16px 0;margin:14px 0;border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;color:var(--teal)}
+li{margin:8px 0}
+ul{padding-left:20px}
+footer{padding-bottom:16px}
+@media(max-width:760px){
+ main{width:93%;margin-top:16px}
+ .overview{grid-template-columns:1fr}
+ .metric{display:grid;grid-template-columns:1fr auto;align-items:center;padding:11px 13px}
+ .metric p{grid-column:span 2;margin:0}
+ .metric b{font-size:23px}
+ #lead{font-size:15px}
+ #signals a{grid-template-columns:1fr auto;gap:3px 8px;padding:12px}
+ #signals a p{grid-column:span 2;font-size:14px}
+ #signals a:after{display:none}
+ .tags{font-size:14px} input{width:100%}
+ button{padding:6px 9px}th,td{padding:9px}
+ td:first-child{max-width:134px}
+}
+@media print{.frame{max-height:none;overflow:visible}table{font-size:9px}th,td{padding:4px}.tools,nav{display:none}}
+</style>
+</head>
+<body>
+<main>
+<nav><a id="home" href="index.html">← 报告首页</a><a id="details" href="details.html">回购明细 →</a></nav>
+<header><h1>港股回购洞察</h1><p class="note" id="asof"></p></header>
+<p class="note">主板及 GEM · 港交所场内回购 · 按交易日统计 · 金额只合计港币成交</p>
+<section class="overview" id="metrics" aria-label="三个时间区间对比"></section>
+<p id="lead"></p>
+<section id="signals" aria-label="五类回购观察"></section>
+<div id="companies" class="tools">
+ <div id="filters" class="tags" aria-label="筛选公司"></div>
+ <input id="q" type="search" placeholder="输入代码或名称查全部公司" aria-label="公司搜索">
+</div>
+<div class="controls"><h2 id="title"></h2><span id="count" class="note" role="status"></span></div>
+<p id="rule" class="note" style="margin-bottom:13px"></p>
+<div class="frame" tabindex="0" aria-label="公司对比表，可横向滚动">
+<table>
+<thead><tr>
+<th>公司 / 代码</th><th>判定依据 · 近 30 天</th><th>年内占比估算<br>点击核对股本</th>
+<th>今年以来<br>股数 / 天数</th><th>年内金额<br>万港元</th><th>近 30 天<br>万港元 / 天数</th><th>近 7 天<br>万港元 / 天数</th>
+<th>年内首日<br>活跃月份</th><th>最近回购日<br>点击查看明细</th><th>参考股本<br>股</th>
+</tr></thead><tbody id="rows"></tbody></table>
+</div>
+<details open>
+<summary>数据范围和判断方法</summary>
+<ul>
+<li id="windows"></li>
+<li>仅计理杏仁主板及 GEM 数据中购回方式为 Exchange 的记录。按代码、交易日、股类、股数、币种和成交额去重。天数按该股不同回购日计，绿色短线由左向右表示近 30 个自然日，末段为最近 7 天。</li>
+<li id="capital"></li>
+<li>H 股占比可能高于按全部股份计算的比例。不同投票权公司的总股本可能包含多个股类。数据未按拆股或并股复权，股本变动明显或无可靠分母的股票不参与比例筛选。</li>
+<li>各类允许重叠。停顿表示截至所示日期未见后续场内回购，无法据此认定公司正式中止。小额低频仅衡量规模与频率，不推断管理层意图。实际披露可能滞后或修订。</li>
+<li>明细页另含其他交易所和私人安排等申报。</li>
+</ul>
+</details>
+<footer>数据来源 · <a href="https://www.lixinger.com/api/open-api/html-doc/hk/company/repurchase">理杏仁回购数据</a> · <a href="https://www.lixinger.com/api/open-api/html-doc/hk/company/equity-change">股本变动</a> · <a id="filings" href="announcements.html">翌日披露报表</a></footer>
+</main>
+<script id="data" type="application/json">{{data}}</script>
+<script>
+/* SCRIPT */
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# Local configuration and private watchlists
+.env
+.env.*
+!.env.example
+*.local
+/tickers.txt
+/filter_tickers.txt
+/all_tickers.txt
+
+# Local reports, runtime state and tooling
+/data/
+/site/
+/output/
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+.claude/
+.idea/
+.vscode/
